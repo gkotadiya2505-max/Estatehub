@@ -1,0 +1,51 @@
+<header class="site-header">
+  <div class="page-shell site-header__inner">
+    <a class="brand" routerLink="/" fragment="home" aria-label="EstateHub home" (click)="closeMenu()">
+      <span class="brand__mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3.5 14.5 12.5-10 12.5 10"></path><path d="M7.5 13v14h17V13M13 27v-8h6v8"></path><path d="M23 7.5V4h4v7"></path></svg></span>
+      <span class="brand__word">Estate<span>Hub</span><small>FIND YOUR PLACE</small></span>
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="main-navigation" [attr.aria-expanded]="mobileMenuOpen()" (click)="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="main-navigation" class="main-nav" [class.main-nav--open]="mobileMenuOpen()" aria-label="Main navigation">
+      <a class="main-nav__link main-nav__link--active" routerLink="/" fragment="home" (click)="closeMenu()">Home</a>
+      <div class="nav-dropdown">
+        <button type="button" class="main-nav__link nav-dropdown__trigger" [attr.aria-expanded]="openDropdown() === 'properties'" (click)="toggleDropdown('properties')">Properties <span class="chevron">⌄</span></button>
+        @if (openDropdown() === 'properties') {
+          <div class="nav-dropdown__menu"><a routerLink="/properties" (click)="closeMenu()">Browse all properties</a><a routerLink="/properties" [queryParams]="{ listingType: 'Buy' }" (click)="closeMenu()">Buy a property</a><a routerLink="/properties" [queryParams]="{ listingType: 'Rent' }" (click)="closeMenu()">Find a rental</a></div>
+        }
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="main-nav__link nav-dropdown__trigger" [attr.aria-expanded]="openDropdown() === 'categories'" (click)="toggleDropdown('categories')">Categories <span class="chevron">⌄</span></button>
+        @if (openDropdown() === 'categories') {
+          <div class="nav-dropdown__menu"><a routerLink="/properties" [queryParams]="{ category: 'residential' }" (click)="closeMenu()">Residential</a><a routerLink="/properties" [queryParams]="{ category: 'apartments' }" (click)="closeMenu()">Apartments</a><a routerLink="/properties" [queryParams]="{ category: 'villas' }" (click)="closeMenu()">Villas</a><a routerLink="/properties" [queryParams]="{ category: 'commercial' }" (click)="closeMenu()">Commercial</a></div>
+        }
+      </div>
+      <a class="main-nav__link" routerLink="/" fragment="about" (click)="closeMenu()">About us</a>
+      <a class="main-nav__link" routerLink="/" fragment="contact" (click)="closeMenu()">Contact</a>
+      <div class="nav-actions">
+        <button class="nav-icon-link nav-wishlist" type="button" [attr.aria-label]="'Show wishlist (' + favoriteCount + ' saved)'" title="Your wishlist" (click)="wishlistRequested.emit(); closeMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 4.5-8.8 10-8.8 10s-8.8-5.5-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"></path></svg>@if (favoriteCount > 0) { <span class="wishlist-count">{{ favoriteCount }}</span> }</button>
+        @if (authStatusMessage) {
+          <span class="nav-auth-notice" role="status">{{ authStatusMessage }}</span>
+        }
+        @if (authenticatedUser; as user) {
+          <div class="nav-dropdown nav-account">
+            <button type="button" class="nav-login nav-account__trigger" [attr.aria-expanded]="openDropdown() === 'account'" (click)="toggleDropdown('account')">
+              {{ user.name }} <span class="chevron">⌄</span>
+            </button>
+            @if (openDropdown() === 'account') {
+              <div class="nav-dropdown__menu nav-account__menu">
+                <a routerLink="/profile" (click)="closeMenu()">My Profile</a>
+                <button type="button" (click)="logoutRequested.emit(); closeMenu()">Log out</button>
+              </div>
+            }
+          </div>
+        } @else {
+          <a class="nav-login" routerLink="/login" (click)="closeMenu()">Log in</a>
+          <a class="nav-login" routerLink="/register" (click)="closeMenu()">Register</a>
+          <a class="button button--nav" routerLink="/register" (click)="closeMenu()">Get started <span>↗</span></a>
+        }
+      </div>
+    </nav>
+  </div>
+</header>

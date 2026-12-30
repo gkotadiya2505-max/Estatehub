@@ -1,0 +1,18 @@
+<footer class="site-footer" id="contact">
+  <div class="page-shell">
+    <div class="site-footer__main">
+      <div class="footer-about">
+        <a class="brand brand--footer" routerLink="/" fragment="home" aria-label="EstateHub home"><span class="brand__mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3.5 14.5 12.5-10 12.5 10"></path><path d="M7.5 13v14h17V13M13 27v-8h6v8"></path><path d="M23 7.5V4h4v7"></path></svg></span><span class="brand__word">Estate<span>Hub</span><small>FIND YOUR PLACE</small></span></a>
+        <p>Every home has a story.<br />Let’s help you find yours.</p>
+      </div>
+      <div class="footer-column"><h3>Explore</h3><a routerLink="/" fragment="home">Home</a><a routerLink="/properties">Find a property</a><a routerLink="/" fragment="categories">Browse categories</a><a routerLink="/" fragment="about">About EstateHub</a></div>
+      <div class="footer-column"><h3>Property types</h3><a routerLink="/properties" [queryParams]="{ category: 'residential' }">Residential</a><a routerLink="/properties" [queryParams]="{ category: 'apartments' }">Apartments</a><a routerLink="/properties" [queryParams]="{ category: 'villas' }">Villas</a><a routerLink="/properties" [queryParams]="{ category: 'commercial' }">Commercial</a></div>
+      <div class="footer-column footer-column--contact"><h3>Contact</h3><span>Contact details are not configured in this demo.</span></div>
+    </div>
+    <div class="site-footer__bottom"><span>© 2026 EstateHub. All rights reserved.</span><div><a href="#privacy" (click)="openPolicy('privacy')">Privacy policy</a><a href="#terms" (click)="openPolicy('terms')">Terms &amp; conditions</a></div><span class="footer-made">Made for finding home <span>♥</span></span></div>
+    <div class="legal-details">
+      <details id="privacy" [open]="openLegal() === 'privacy'"><summary>Privacy policy</summary><p>This frontend demo does not connect to a mailing service. Newsletter entries are used only to show the local confirmation message.</p></details>
+      <details id="terms" [open]="openLegal() === 'terms'"><summary>Terms &amp; conditions</summary><p>Property listings, prices, images, and testimonials are illustrative demo content and are not live offers.</p></details>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,56 @@
+<main class="route-page page-shell">
+  @if (property(); as home) {
+    <article class="route-card property-detail">
+      @if (home.image) { <img [src]="home.image" [alt]="home.imageAlt" /> }
+      <div>
+        <span class="route-eyebrow">{{ home.purpose === 'Rent' ? 'For rent' : 'For sale' }} · {{ home.category }}</span>
+        <h1>{{ home.title }}</h1>
+        <p class="property-detail__location">{{ home.locality }}, {{ home.city }}</p>
+        <strong class="property-detail__price">{{ home.priceLabel }}</strong>
+        <p>{{ home.bedrooms }} bedrooms · {{ home.bathrooms }} bathrooms · {{ home.areaSqFt | number }} {{ home.areaUnit === 'sqm' ? 'sq m' : 'sq ft' }}</p>
+        <p class="route-note">This is an illustrative demo listing. Contacting an owner is not available in this frontend demo.</p>
+        <a class="route-button" routerLink="/properties">Browse live listings</a>
+      </div>
+    </article>
+  } @else if (apiProperty(); as listing) {
+    <article class="route-card property-detail">
+      @if (listing.images.length > 0) {
+        <img [src]="listing.images[listing.mainImageIndex] || listing.images[0]" [alt]="listing.propertyType + ' in ' + listing.locality + ', ' + listing.city" />
+      } @else {
+        <div class="property-detail__image-empty" role="img" [attr.aria-label]="listing.title + ' image unavailable'">Image unavailable</div>
+      }
+      <div>
+        <span class="route-eyebrow">{{ listing.listingType === 'Rent' ? 'For rent' : 'For sale' }} · {{ listing.category }}</span>
+        <h1>{{ listing.title }}</h1>
+        <p class="property-detail__location">{{ listing.address }}, {{ listing.locality }}, {{ listing.city }}, {{ listing.state }} {{ listing.postalCode }}</p>
+        <strong class="property-detail__price">{{ listing.price | number }} INR{{ listing.listingType === 'Rent' ? ' / month' : '' }}</strong>
+        <p>{{ listing.bedrooms }} bedrooms · {{ listing.bathrooms }} bathrooms · {{ listing.area | number }} {{ listing.areaUnit === 'sqm' ? 'sq m' : 'sq ft' }}</p>
+        <p>{{ listing.description }}</p>
+        @if (listing.furnishingStatus) { <p>Furnishing: {{ listing.furnishingStatus }}</p> }
+        @if (listing.parkingSpaces > 0) { <p>Parking: {{ listing.parkingSpaces }} spaces</p> }
+        @if (listing.amenities.length > 0) {
+          <h2 class="property-detail__subheading">Amenities</h2>
+          <ul class="property-detail__amenities">
+            @for (amenity of listing.amenities; track amenity) { <li>{{ amenity }}</li> }
+          </ul>
+        }
+        <a class="route-button" routerLink="/properties">Back to properties</a>
+      </div>
+    </article>
+  } @else if (loading()) {
+    <section class="route-card" role="status"><h1>Loading property details…</h1></section>
+  } @else if (errorMessage()) {
+    <section class="route-card" role="alert">
+      <span class="route-eyebrow">Listing unavailable</span>
+      <h1>This listing could not be loaded.</h1>
+      <p>{{ errorMessage() }}</p>
+      <a class="route-button" routerLink="/properties">Browse properties</a>
+    </section>
+  } @else {
+    <section class="route-card">
+      <span class="route-eyebrow">Property not found</span>
+      <h1>This listing is unavailable.</h1>
+      <a class="route-button" routerLink="/properties">Browse properties</a>
+    </section>
+  }
+</main>

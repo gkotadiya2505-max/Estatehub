@@ -1,0 +1,40 @@
+<main class="properties-page page-shell">
+  <nav class="properties-breadcrumb" aria-label="Breadcrumb">
+    <a routerLink="/" fragment="home">Home</a>
+    <span aria-hidden="true">/</span>
+    <span>Wishlist</span>
+  </nav>
+
+  <header class="properties-heading">
+    <span class="auth-eyebrow">YOUR SAVED HOMES</span>
+    <h1>Wishlist</h1>
+    <p>Keep the properties you love together in one place.</p>
+  </header>
+
+  @if (actionMessage()) {
+    <p class="properties-message" role="status">{{ actionMessage() }}</p>
+  }
+  @if (errorMessage()) {
+    <p class="properties-message properties-message--error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="properties-state" role="status">Loading your saved properties…</p>
+  } @else if (properties().length > 0) {
+    <div class="property-grid">
+      @for (property of properties(); track property.id) {
+        <app-property-card
+          [property]="property"
+          [isFavorite]="wishlist.has(property.id)"
+          (favoriteToggle)="toggleFavorite($event)"
+        />
+      }
+    </div>
+  } @else if (!errorMessage()) {
+    <div class="properties-state">
+      <h2>Your wishlist is empty</h2>
+      <p>Save a live listing with the heart button and it will appear here.</p>
+      <a class="button button--gold" routerLink="/properties">Explore properties</a>
+    </div>
+  }
+</main>

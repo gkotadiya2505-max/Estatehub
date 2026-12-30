@@ -1,0 +1,23 @@
+<article class="property-card" [id]="'property-' + property.id">
+  <div class="property-card__image-wrap">
+    @if (property.image) {
+      <img class="property-card__image" [src]="property.image" [alt]="property.imageAlt" loading="lazy" />
+    } @else {
+      <div class="property-card__image property-card__image--empty" role="img" [attr.aria-label]="property.title + ' image unavailable'">Image unavailable</div>
+    }
+    <span class="property-card__badge" [class.property-card__badge--rent]="property.purpose === 'Rent'">{{ property.purpose === 'Rent' ? 'For rent' : 'For sale' }}</span>
+    <button class="favorite-button" [class.favorite-button--active]="isFavorite" type="button" [attr.aria-label]="(isFavorite ? 'Remove ' : 'Add ') + property.title + (isFavorite ? ' from' : ' to') + ' wishlist'" [attr.aria-pressed]="isFavorite" (click)="favoriteToggle.emit(property.id)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 4.5-8.8 10-8.8 10s-8.8-5.5-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"></path></svg>
+    </button>
+  </div>
+  <div class="property-card__body">
+    <div class="property-card__location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{ property.locality }}, {{ property.city }}</div>
+    <h3>{{ property.title }}</h3>
+    <div class="property-card__details">
+      @if (property.bedrooms > 0) { <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-6 9 6v11M8 20v-6h8v6"></path></svg>{{ property.bedrooms }} beds</span> }
+      @if (property.bathrooms > 0) { <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V6a3 3 0 0 1 6 0v6m-7 0h18v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-5Zm2 9v1m14-1v1"></path></svg>{{ property.bathrooms }} baths</span> }
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"></rect><path d="M9 4v4m6-4v4m5 1h-4m4 6h-4m4 5H4"></path></svg>{{ property.areaSqFt | number }} {{ property.areaUnit === 'sqm' ? 'sq m' : 'sq ft' }}</span>
+    </div>
+    <div class="property-card__footer"><div><strong>{{ property.priceLabel }}</strong>@if (property.purpose === 'Rent') { <small>monthly</small> }</div><a class="property-card__view" [routerLink]="['/properties', property.id]" [attr.aria-label]="'View details for ' + property.title">Details <span>↗</span></a></div>
+  </div>
+</article>

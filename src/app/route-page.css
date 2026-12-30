@@ -1,0 +1,147 @@
+.route-page {
+  min-height: 100vh;
+  padding-block: 34px 70px;
+}
+
+.route-page > .brand {
+  margin-bottom: 34px;
+}
+
+.route-card {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: clamp(26px, 5vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 16px 42px rgb(7 27 69 / 8%);
+}
+
+.account-card {
+  max-width: 520px;
+}
+
+.route-eyebrow {
+  color: #a47a20;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.route-card h1 {
+  margin: 12px 0;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 500;
+}
+
+.route-card p {
+  color: #657187;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.route-note {
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  background: #fffaf0;
+  font-size: 12px !important;
+}
+
+.route-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 0 18px;
+  border-radius: 5px;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.route-secondary {
+  display: block;
+  margin-top: 20px;
+  color: #7d6020;
+  font-size: 12px;
+}
+
+.property-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+}
+
+.property-detail > img {
+  width: 100%;
+  min-height: 260px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.property-detail__location {
+  margin-block: 4px 12px;
+}
+
+.property-detail__price {
+  color: var(--navy);
+  font-size: 19px;
+}
+
+.property-detail__image-empty {
+  display: grid;
+  min-height: 260px;
+  place-items: center;
+  border-radius: 5px;
+  background: #eef1f5;
+  color: #667085;
+  font-size: 13px;
+}
+
+.property-detail__subheading {
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.property-detail__amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.property-detail__amenities li {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f0f3f7;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+@media (max-width: 620px) {
+  .route-page {
+    padding-block: 22px 40px;
+  }
+
+  .route-page > .brand {
+    margin-bottom: 24px;
+  }
+
+  .property-detail {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .property-detail > img {
+    min-height: 210px;
+    max-height: 300px;
+  }
+}
